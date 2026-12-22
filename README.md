@@ -24,17 +24,10 @@ for cancellation, goroutines for parallel tool execution).
 | [`cmd/pi`](cmd/pi/) | `pi` CLI | The `pi` command — print mode, interactive REPL with slash commands, session resume, `pi models`, `pi sessions`. |
 | [`env`](env/) | `@earendil-works/pi-env` | A remote execution environment over SSH: `ConnectSSH` deploys a small daemon to the remote host and `RemoteExecutionEnv` runs files, commands, terminals and watches through it. A separate module (`go get github.com/sky-valley/pi/env`), with its own tags (`env/vX.Y.Z`). The daemon is ported to Go as well (`env/daemon`, `env/cmd/pi-env`), and its builds for eight platforms are embedded, so nothing needs Node or Rust on either end. |
 
-Alongside those, [`difftest/`](difftest/) is the differential harness: for
-identical inputs it captures the exact HTTP request body that **real pi** builds
-and that this port builds, canonicalizes both, and diffs them. pi is ground
-truth. It is a separate Go module, so `go get github.com/sky-valley/pi` does not
-download it.
-
-## Build & test
+## Build
 
 ```bash
 go build ./...
-go test ./...          # race-clean; live-API tests skip without keys
 go build -o pi ./cmd/pi
 ```
 

@@ -6,8 +6,6 @@
 // harness answers for every character: testdata/chars.rs).
 package rustchar
 
-//go:generate go test -run ^TestTablesAreCurrent$ -update .
-
 import (
 	"cmp"
 	"slices"
